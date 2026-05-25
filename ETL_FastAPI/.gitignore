@@ -1,0 +1,39 @@
+#gitignore 보안 및 자동생성파일들 제외
+
+#설정 및 환경변수
+config.py
+.env
+__pycache__/
+
+#jupyter 자동생성파일
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+#데이터 셋(이미지 파일들)
+dataset/
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+#엑셀파일
+dataset/
+*.csv
+*.xlsx
+*.xlsb
+*.xls
+
+
+
+#가상환경
+.venv/
+venv/
+env/
+ENV/
+
+
+#벡터 database
+vector_db/
+
+# 로그
+*.log

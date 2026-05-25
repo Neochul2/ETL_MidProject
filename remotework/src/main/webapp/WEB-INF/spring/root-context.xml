@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+	
+	<!-- Root Context: defines shared resources visible to all other web components -->
+
+	<!-- Property Placeholder Configurer -->
+	<context:property-placeholder location="classpath:db.properties" />
+
+	<!-- 1. PostgreSQL (Raw Data) -->
+	<bean id="pgDataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+	    <property name="driverClassName" value="${pg.driver}" />
+	    <property name="url" value="${pg.url}" />
+	    <property name="username" value="${pg.username}" />
+	    <property name="password" value="${pg.password}" />
+	</bean>
+
+<!--   2. MySQL (113번 Cleaned Data) -->
+	<bean id="mysqlDataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close">
+	    <property name="driverClassName" value="${mysql.driver}" />
+	    <property name="url" value="${mysql.url}" />
+	    <property name="username" value="${mysql.username}" />
+	    <property name="password" value="${mysql.password}" />
+	</bean>
+	
+<!-- 	<2. MySQL (Aws cleand Data 주소 변경 필요 ctrl +shift +c 주석처리) -->
+<!-- 	<bean id="mysqlDataSource" class="org.apache.commons.dbcp2.BasicDataSource" destroy-method="close"> -->
+<!-- 	    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver" /> -->
+<!-- 	    <property name="url" value="jdbc:mysql://@@@@ :3306/remotework_dashboard" /> -->
+<!-- 	    <property name="username" value="kopouser" /> -->
+<!-- 	    <property name="password" value="kopouser" /> -->
+<!-- 	</bean> -->
+
+	<!-- JdbcTemplate 설정 -->
+	<bean id="pgJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+	    <property name="dataSource" ref="pgDataSource" />
+	</bean>
+
+	<bean id="mysqlJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate">
+	    <property name="dataSource" ref="mysqlDataSource" />
+	</bean>
+		
+</beans>

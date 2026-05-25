@@ -1,0 +1,49 @@
+# Spring / STS / Maven
+
+target/
+bin/
+build/
+
+# Eclipse / STS
+
+.classpath
+.project
+.settings/
+
+# IntelliJ
+
+.idea/
+*.iml
+
+# VSCode
+
+.vscode/
+
+# Logs
+
+*.log
+
+# OS
+
+.DS_Store
+Thumbs.db
+
+# Database Properties
+
+db.properties
+
+# Environment
+
+.env
+
+# Maven Wrapper
+
+.mvn/wrapper/maven-wrapper.jar
+
+# Tomcat
+
+.metadata/
+
+# Compiled class files
+
+*.class
